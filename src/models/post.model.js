@@ -7,7 +7,7 @@ const postSchema = new mongoose.Schema({
         type: String,
         default: ""
     },
-    imgURL:{
+    imgUrl:{
         type: String,
         required: [true, "ImgUrl is required for creating post"]
     },

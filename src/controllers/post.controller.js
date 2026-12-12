@@ -1,6 +1,7 @@
 const postModel = require('../models/post.model')
 const ImageKit = require('@imagekit/nodejs')
 const { toFile } = require('@imagekit/nodejs')
+const jwt = require('jsonwebtoken')
 
 
 const imagekit = new ImageKit({
@@ -10,12 +11,42 @@ const imagekit = new ImageKit({
     
 async function createPostController(req, res){
 
+    const token = req.cookies.token
+
+    if(!token){
+        return res.status(401).json({
+            message: 'Token not found, Unauthorized access'
+        })
+    }
+
+    let decoded = null
+
+    try{
+        decoded = jwt.verify(token, process.env.JWT_SECRET)
+    }
+    catch (err){
+        return res.status(401).json({
+            message: 'Unauthorized user'
+        })
+    }
+    
+
     const file = await imagekit.files.upload({
         file: await toFile(Buffer.from(req.file.buffer), 'file'),
-        fileName: "image"
+        fileName: "image",
+        folder: "Insta-clone-Posts"
     })
+    
+    const post = await postModel.create({
+        caption: req.body.caption,
+        imgUrl: file.url,
+        user: decoded.id
+    }) 
 
-    res.send(file)
+    res.status(201).json({
+        message: 'Post created successfully.',
+        post
+    })
 }
 
 
