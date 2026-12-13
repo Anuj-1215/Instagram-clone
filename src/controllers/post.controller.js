@@ -53,6 +53,12 @@ async function createPostController(req, res){
 async function getPostController(req, res) {
     const token = req.cookies.token
     
+    if (!token) {
+        return res.status(401)
+            .json({
+                message: 'Unauthorized access'
+        })
+    }
     let decoded = null;
 
     try {
@@ -78,10 +84,59 @@ async function getPostController(req, res) {
     })
 }
 
+async function getPostDetailsController(req, res) {
+    
+    const token = req.cookies.token
+
+    if (!token) {
+        return res.status(401)
+            .json({
+                message: 'Unauthorized access'
+        })
+    }
+
+    let decoded = null
+
+    try {
+        decoded = jwt.verify(token, process.env.JWT_SECRET)
+    }
+    catch (err) {
+        res.status(401).json({
+            message: 'Unauthorized user.'
+        })
+    }
+
+    const userId = decoded.id
+    const postId = req.params.postId
+
+    const post = await postModel.findById(postId)
+
+    if (!post) {
+        res.status(404).json({
+            message: 'Post not found.'
+        })
+    }
+
+    const isValidUser = post.user.toString() === userId
+
+    if (!isValidUser) {
+        return res.status(403).json({
+            message: 'Forbidden content.'
+        })
+    }
+
+    return res.status(200).json({
+        message: "Post fetched successfully.",
+        post
+    })
+
+}
+
 
 
 
 module.exports = {
     createPostController,
-    getPostController
+    getPostController,
+    getPostDetailsController
 }
