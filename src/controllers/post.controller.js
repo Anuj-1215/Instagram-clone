@@ -50,9 +50,38 @@ async function createPostController(req, res){
 }
 
 
+async function getPostController(req, res) {
+    const token = req.cookies.token
+    
+    let decoded = null;
+
+    try {
+        decoded = jwt.verify(token, process.env.JWT_SECRET)
+    }
+    catch (err) {
+        return res.status(401).json({
+            message: 'Unauthorized user.'
+        })
+    }
+
+    const userId = decoded.id
+    
+    const posts = await postModel.find({
+        user: userId
+    })
+
+
+    res.status(200)
+        .json({
+            message: 'Posts fetched succesfully.',
+            posts
+    })
+}
+
 
 
 
 module.exports = {
-createPostController
+    createPostController,
+    getPostController
 }
