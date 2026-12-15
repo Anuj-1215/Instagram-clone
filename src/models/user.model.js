@@ -23,7 +23,16 @@ const userSchema = new monggose.Schema({
     profileImage: {
         type: String,
         default: "https://ik.imagekit.io/gspoa7axo4/default%20user%20image.webp"
-    }
+    },
+
+    followers: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }],
+    following: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }]
 })
 
 const userModel = monggose.model("user", userSchema)
