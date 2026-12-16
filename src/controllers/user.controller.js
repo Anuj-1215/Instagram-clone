@@ -2,8 +2,19 @@ const followModel = require('../models/follow.model')
 
 
 async function followUserController(req, res) {
-    const id = req.user.id
-    const followeeId = req.params.username
+    const followerUsername = req.user.username
+    const followeeUsername = req.params.username
+
+
+    const followRecord =await followModel.create({
+        follower: followerUsername,
+        followee: followeeUsername
+    })
+
+    res.status(201).json({
+        message: `You are now following ${followeeUsername}`,
+        followRecord
+    })
 }
 
 

@@ -1,6 +1,6 @@
-const monggose = require('mongoose')
+const mongoose = require('mongoose')
 
-const userSchema = new monggose.Schema({
+const userSchema = new mongoose.Schema({
     username: {
         type: String,
         unique: [true, 'Username already exists'],
@@ -29,12 +29,13 @@ const userSchema = new monggose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "users"
     }],
-    following: [{
+
+    followee: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: "users"
     }]
 })
 
-const userModel = monggose.model("user", userSchema)
+const userModel = mongoose.model("user", userSchema)
 
 module.exports = userModel
