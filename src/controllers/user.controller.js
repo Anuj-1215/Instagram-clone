@@ -19,7 +19,7 @@ async function followUserController(req, res) {
     
     if (isAlreadyFollowing) {
         return res.status(409).json({
-            message: `You are already following ${followeeUsername}`
+            message: `You are already following ${followeeUsername}`,
             follow: isAlreadyFollowing
         })
     }
