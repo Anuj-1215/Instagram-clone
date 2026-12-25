@@ -8,12 +8,12 @@ const api = axios.create({
 
 export async function register(username, email, password) {
     try {
-        const responce = await api.post("/register", {
+        const response = await api.post("/register", {
             username,
             email,
             password
         })
-        return res.data
+        return response.data
     }
     catch (err) {
         throw err
@@ -22,16 +22,28 @@ export async function register(username, email, password) {
 
 
 
-export async function login(email, password) { 
+export async function login(username, password) { 
     try {
-        const responce = await api.post("/login", {
-            email,
+        const response = await api.post("/login", {
+            username,
             password
         })
 
-        return res.data
+        return response.data
     }
     catch (err) {
         throw err
     }    
+}
+
+
+export async function getMe() {
+    try {
+        const response = await api.get("/get-me")
+        return response.data
+    }
+
+    catch (err) {
+        throw err
+    }
 }
