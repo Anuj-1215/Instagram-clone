@@ -8,7 +8,7 @@ const Login = () => {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
-    const { handleLogin, loading } = useAuth()
+    const { user, handleLogin, loading } = useAuth()
     const navigate = useNavigate()
 
     if (loading) {
@@ -21,7 +21,7 @@ const Login = () => {
     async function handleFormSubmit(e) {
         e.preventDefault()        
 
-        handleLogin(username, password)
+        await handleLogin(username, password)
             .then(res => {
             console.log(res);
             navigate('/')
@@ -38,6 +38,8 @@ const Login = () => {
                       <input
                           onInput={(e) => { setUsername(e.target.value) }}
                           value={username}
+                          required
+                          id='username'
                           type="text"
                           name="username"
                           placeholder="Enter Username"
@@ -46,12 +48,14 @@ const Login = () => {
                       <input
                           onInput={(e) => { setPassword(e.target.value) }}
                           value={password}
+                          id='password'
                           type="password"
+                          required
                           name="password"
                           placeholder="Enter Password"
                       />
                       
-                      <button type="submit">Login</button>
+                      <button className='button primary-button' type="submit">Login</button>
                   
                   </form>
 

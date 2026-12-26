@@ -54,7 +54,7 @@ async function getPostDetailsController(req, res) {
     const post = await postModel.findById(postId)
 
     if (!post) {
-        res.status(404).json({
+        return res.status(404).json({
             message: 'Post not found.'
         })
     }
