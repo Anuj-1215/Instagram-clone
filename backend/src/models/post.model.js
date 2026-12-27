@@ -12,7 +12,7 @@ const postSchema = new mongoose.Schema({
         required: [true, "ImgUrl is required for creating post"]
     },
     user: {
-        ref: "users",
+        ref: "user",
         type: mongoose.Schema.Types.ObjectId,
         required: [true, "user id is required for creating post"]
     }

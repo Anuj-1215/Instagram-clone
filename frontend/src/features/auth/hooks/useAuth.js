@@ -21,7 +21,7 @@ export function useAuth() {
         }
     }
     
-    const handleRegister = async (email, password, username) => {
+    const handleRegister = async (username, email, password) => {
             setLoading(true)
     
             try {

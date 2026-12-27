@@ -9,7 +9,8 @@ const userSchema = new mongoose.Schema({
 
     password: {
         type: String,
-        required: [true, 'Password is required']
+        required: [true, 'Password is required'],
+        select: false
     },
 
     email: {
@@ -27,12 +28,12 @@ const userSchema = new mongoose.Schema({
 
     followers: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: "users"
+        ref: "user"
     }],
 
     followee: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: "users"
+        ref: "user"
     }]
 })
 
