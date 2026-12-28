@@ -1,0 +1,30 @@
+.feed-page{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+
+    .feed{
+        max-width: 500px;
+        width: 100%;
+
+
+        .posts{
+            width: 100%;
+            
+            .post{
+                width: 100%;
+                
+                
+                .user{
+                    img{
+                        width: 2.5rem;
+                        aspect-ratio: 1/1;
+                        border-radius: 50%;
+                    }
+                }
+            }
+        }
+
+    }
+}
