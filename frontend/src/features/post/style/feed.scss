@@ -11,6 +11,9 @@
 
         .posts{
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
             
             .post{
                 width: 100%;
@@ -25,7 +28,7 @@
                 .user{
                     display: flex;
                     align-items: center;
-                    gap: 1rem;
+                    gap: 0.5rem;
 
                     .img-wrapper{
                         border-radius: 50%;

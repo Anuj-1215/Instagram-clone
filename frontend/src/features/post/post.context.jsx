@@ -1,6 +1,6 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import { PostContext } from "./post.context.store";
 
-export const PostContext = createContext()
 
 export const PostContextProvider = ({ children }) => {
     
