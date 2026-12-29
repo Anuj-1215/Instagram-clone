@@ -7,7 +7,7 @@ export const usePost = () => {
     
     const context = useContext(PostContext)
 
-    const { loading, setLoading, feed, setFeed, post, setPost } = context
+    const { loading, setLoading, feed, setFeed, post, } = context
     
     const handleGetFeed = async () => {
         

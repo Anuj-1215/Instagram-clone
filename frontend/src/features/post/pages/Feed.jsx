@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import PostComponent from '../components/PostComponent';
 
 
-const Feed = () => {
+const Feed = (idx) => {
 
   const { feed, handleGetFeed, loading } = usePost()
   
@@ -22,7 +22,7 @@ const Feed = () => {
           <div className="feed">
               <div className="posts">
           {feed.map(post => {
-                    return <PostComponent user={post.user} post={post} />
+                    return <PostComponent key={idx} user={post.user} post={post} />
                   })}
               </div>
           </div>
