@@ -93,7 +93,7 @@ async function likePostController(req, res) {
     })
 
     if (isAlreadyLiked) {
-        await likeModel.findByIdAndDelete(isAlreadyLiked._id)
+        await likeModel.findByIdAndDelete({ _id: isAlreadyLiked._id })
         return res.status(200).json({
             message: 'Post unliked successfully.'
         })

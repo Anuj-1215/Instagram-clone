@@ -5,7 +5,7 @@ import PostComponent from '../components/PostComponent';
 import Navbar from '../../shared/components/Navbar';
 
 
-const Feed = (idx) => {
+const Feed = () => {
 
   const { feed, handleGetFeed, loading } = usePost()
   
@@ -24,7 +24,7 @@ const Feed = (idx) => {
           <div className="feed">
               <div className="posts">
           {feed.map(post => {
-                    return <PostComponent key={idx} user={post.user} post={post} />
+                    return <PostComponent key={post._id} user={post.user} post={post} />
                   })}
               </div>
           </div>

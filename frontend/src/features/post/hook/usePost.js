@@ -1,4 +1,4 @@
-import { createPost, getFeed } from '../services/post.api'
+import { createPost, getFeed, likePost } from '../services/post.api'
 import { useContext, useEffect } from 'react'
 import { PostContext } from '../post.context.store'
 
@@ -23,10 +23,25 @@ export const usePost = () => {
         setLoading(false)
     }
 
+    const handleLike = async (postId) => {
+        setLoading(true)
+        try {
+            await likePost(postId)
+            setFeed(currentFeed => currentFeed.map(post => {
+                if (post._id === postId) {
+                    return { ...post, isLiked: !post.isLiked }
+                }
+                return post
+            }))
+        } finally {
+            setLoading(false)
+        }
+    }
+
     useEffect(() => {
         handleGetFeed()
     }, [])
 
-    return { loading, feed, post, handleGetFeed, handleCreatePost }
+    return { loading, feed, post, handleGetFeed, handleCreatePost, handleLike }
     
 }

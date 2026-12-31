@@ -1,6 +1,14 @@
-import {Heart, MessageCircle, Send, Bookmark} from 'lucide-react'
+import { Heart, MessageCircle, Send, Bookmark } from 'lucide-react'
+import { usePost } from '../hook/usePost'
 
 const PostComponent = ({user, post}) => {
+  
+  const { handleLike } = usePost()
+
+  const likeHandler = async () => {
+    await handleLike(post._id)
+  }
+
   return (
     <div className="post">
         <div className="user">
@@ -14,7 +22,7 @@ const PostComponent = ({user, post}) => {
         <div className="icons">
         <div className="left">
           
-          <button><Heart
+          <button onClick={likeHandler}><Heart
             className={`icon ${post.isLiked ? 'like-icon' : ''}`}
             stroke={post.isLiked ? '#ed4956' : 'currentColor'}
             fill={post.isLiked ? '#ed4956' : 'none'}
