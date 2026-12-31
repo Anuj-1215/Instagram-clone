@@ -1,5 +1,8 @@
 import '../style/createPost.scss'
 import { useState, useRef } from 'react'
+import { usePost } from '../hook/usePost'
+import { useNavigate } from 'react-router'
+
 
 
 const CreatePost = () => {
@@ -7,10 +10,28 @@ const CreatePost = () => {
   const [caption, setCaption] = useState('')
   const postImageInputFeildRef = useRef(null)
 
-  function submitHandler(e) {
+  const navigate = useNavigate()
+
+  const { loading, handleCreatePost } = usePost()
+  
+
+  async function submitHandler(e) {
     e.preventDefault()
 
     const file = postImageInputFeildRef.current.files[0]
+
+    await handleCreatePost(file, caption)
+
+    navigate('/')
+
+  }
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Creating Post</h1>
+      </main>
+    )
   }
 
   return (
