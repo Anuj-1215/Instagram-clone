@@ -2,6 +2,7 @@ import '../style/feed.scss';
 import { usePost } from '../hook/usePost';
 import { useEffect } from 'react';
 import PostComponent from '../components/PostComponent';
+import Navbar from '../../shared/components/Navbar';
 
 
 const Feed = (idx) => {
@@ -18,7 +19,8 @@ const Feed = (idx) => {
   
 
   return (
-      <main className="feed-page">
+    <main className="feed-page">
+      <Navbar />
           <div className="feed">
               <div className="posts">
           {feed.map(post => {
