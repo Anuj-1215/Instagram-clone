@@ -87,6 +87,18 @@ async function likePostController(req, res) {
         })
     }
 
+    const isAlreadyLiked = await likeModel.findOne({
+        post: postId,
+        user: username
+    })
+
+    if (isAlreadyLiked) {
+        await likeModel.findByIdAndDelete(isAlreadyLiked._id)
+        return res.status(200).json({
+            message: 'Post unliked successfully.'
+        })
+    }
+
     const like = await likeModel.create({
         post: postId,
         user: username
@@ -102,14 +114,15 @@ async function getFeedController(req, res) {
 
     const user = req.user
 
-    const posts = await Promise.all((await postModel.find().populate("user"))
+    const posts = await Promise.all((await postModel.find().populate("user").lean())
         .map(async (post) => {
 
             const isLiked = await likeModel.findOne({
                 user: user.username,
                 post: post._id
             })
-            return post.isLiked = isLiked
+            post.isLiked = Boolean(isLiked)
+            return post
         }))
 
     res.status(200).json({
