@@ -7,7 +7,7 @@ import Navbar from '../../shared/components/Navbar';
 
 const Feed = () => {
 
-  const { feed, handleGetFeed, loading } = usePost()
+  const { feed, handleGetFeed, loading, handleLike, handleUnlike } = usePost()
   
   useEffect(() => {
     handleGetFeed()
@@ -24,7 +24,7 @@ const Feed = () => {
           <div className="feed">
               <div className="posts">
           {feed.map(post => {
-                    return <PostComponent key={post._id} user={post.user} post={post} />
+                    return <PostComponent key={post._id} user={post.user} post={post} loading={loading} handleLike={handleLike} handleUnlike={handleUnlike} />
                   })}
               </div>
           </div>
